@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TraderProfile AI</title>
+  <style>
+    :root {
+      --blue: #081832;
+      --gold: #d6ad5b;
+      --white: #ffffff;
+      --muted: #aeb9ca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #183b70 0%, #081832 45%, #040914 100%);
+      color: var(--white);
+    }
+    .hero {
+      padding: 56px 22px 30px;
+      text-align: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid rgba(214,173,91,.55);
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 18px;
+      letter-spacing: .3px;
+    }
+    h1 {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1;
+      margin: 0 0 18px;
+      letter-spacing: -2px;
+    }
+    .gold { color: var(--gold); }
+    .subtitle {
+      max-width: 780px;
+      margin: 0 auto 34px;
+      font-size: 19px;
+      color: #dce5f3;
+      line-height: 1.55;
+    }
+    .wrap {
+      width: min(1100px, calc(100% - 28px));
+      margin: 0 auto 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 22px 60px rgba(0,0,0,.28);
+      backdrop-filter: blur(14px);
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      color: #dbe4f2;
+      margin: 14px 0 7px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(2,8,20,.55);
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 16px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e6c77e, #b8872e);
+      color: #071021;
+      font-weight: 800;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(214,173,91,.28);
+    }
+    button:disabled { opacity: .65; cursor: not-allowed; }
+    .result {
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: #eef4ff;
+      min-height: 520px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      margin-top: 14px;
+    }
+    .footer {
+      text-align: center;
+      color: #9dadc7;
+      padding: 20px 20px 45px;
+      font-size: 13px;
+    }
+    @media (max-width: 850px) {
+      .wrap { grid-template-columns: 1fr; }
+      .hero { padding-top: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="badge">AI Trading Personality & Strategy Match</div>
+    <h1>TraderProfile <span class="gold">AI</span></h1>
+    <p class="subtitle">
+      Erstelle ein professionelles Trading-Profil: Psychologie, Risikoverhalten,
+      Strategie-Fit, geeignete Märkte und konkrete Regeln für diszipliniertes Trading.
+    </p>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Analyse starten</h2>
+
+      <label>Name</label>
+      <input id="name" placeholder="z. B. Dr. Weigel" />
+
+      <label>Geburtsdatum</label>
+      <input id="birthdate" type="date" />
+
+      <label>Geburtszeit</label>
+      <input id="birthtime" type="time" />
+
+      <label>Geburtsort</label>
+      <input id="birthplace" placeholder="z. B. Nürnberg" />
+
+      <label>Trading-Erfahrung</label>
+      <select id="experience">
+        <option>Anfänger</option>
+        <option>Fortgeschritten</option>
+        <option>Aktiver Trader</option>
+        <option>Professionell / sehr erfahren</option>
+      </select>
+
+      <label>Risikoneigung</label>
+      <select id="risk">
+        <option>Defensiv</option>
+        <option>Ausgewogen</option>
+        <option>Chancenorientiert</option>
+        <option>Sehr offensiv</option>
+      </select>
+
+      <label>Bevorzugte Märkte</label>
+      <input id="markets" placeholder="Aktien, Optionen, Indizes, Gold, Öl, Krypto..." />
+
+      <label>Strategievorlieben</label>
+      <input id="strategy" placeholder="Short Puts, Covered Calls, Swingtrading, 0DTE..." />
+
+      <label>Typische Trading-Probleme</label>
+      <textarea id="problems" placeholder="z. B. FOMO, zu frühe Gewinnmitnahme, zu große Positionen..."></textarea>
+
+      <button id="btn" onclick="starteAnalyse()">TraderProfile AI Analyse erzeugen</button>
+
+      <p class="note">
+        Hinweis: Dieses Tool dient Bildungs-, Reflexions- und Coachingzwecken.
+        Es ist keine Finanzberatung und ersetzt keine individuelle Prüfung.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Dein Ergebnis</h2>
+      <div id="output" class="result">Fülle links das Formular aus und starte die Analyse.</div>
+    </section>
+  </main>
+
+  <div class="footer">
+    TraderProfile AI · Psychology · Risk · Performance
+  </div>
+
+<script>
+async function starteAnalyse() {
+  const btn = document.getElementById("btn");
+  const output = document.getElementById("output");
+
+  const data = {
+    name: document.getElementById("name").value,
+    birthdate: document.getElementById("birthdate").value,
+    birthtime: document.getElementById("birthtime").value,
+    birthplace: document.getElementById("birthplace").value,
+    experience: document.getElementById("experience").value,
+    risk: document.getElementById("risk").value,
+    markets: document.getElementById("markets").value,
+    strategy: document.getElementById("strategy").value,
+    problems: document.getElementById("problems").value
+  };
+
+  output.innerText = "Analyse läuft... Bitte 10–30 Sekunden warten.";
+  btn.disabled = true;
+
+  try {
+    const response = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      output.innerText = result.error || "Fehler bei der Analyse.";
+    } else {
+      output.innerText = result.result;
+    }
+  } catch (error) {
+    output.innerText = "Verbindungsfehler. Prüfe, ob der Render-Server läuft.";
+  } finally {
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
